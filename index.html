@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Global Success 10 - Unit 1 Vocabulary Game</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 15%, #ffd4e6 0 75px, transparent 76px),
+        radial-gradient(circle at 92% 12%, #ffc5dc 0 90px, transparent 91px),
+        radial-gradient(circle at 85% 88%, #ffd9e9 0 100px, transparent 101px),
+        linear-gradient(135deg, #ffd8e8, #fff2f7, #fbcfe0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: #503244;
+}
+
+
+/* =========================
+   BACKGROUND DECORATIONS
+========================= */
+
+.decoration {
+    position: fixed;
+    pointer-events: none;
+    font-size: 32px;
+    opacity: .55;
+}
+
+.d1 { top: 6%; left: 4%; }
+.d2 { top: 13%; right: 5%; }
+.d3 { bottom: 8%; left: 5%; }
+.d4 { bottom: 6%; right: 7%; }
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 930px;
+    background: rgba(255,255,255,.97);
+    border: 4px solid #f9a9ca;
+    border-radius: 32px;
+    padding: 30px;
+    box-shadow:
+        0 20px 55px rgba(180,60,110,.20),
+        0 0 0 8px rgba(255,255,255,.40);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    text-align: center;
+}
+
+.grade-tag {
+    display: inline-block;
+    padding: 7px 20px;
+    background: #ffe0ed;
+    color: #cf3e78;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: .7px;
+}
+
+h1 {
+    margin: 10px 0 5px;
+    color: #db4a86;
+    font-size: 39px;
+}
+
+.subtitle {
+    color: #865568;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.small-subtitle {
+    color: #a17687;
+    margin-top: 5px;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0 16px;
+}
+
+.status-box {
+    background: #fff0f6;
+    border: 2px solid #ffc4db;
+    border-radius: 18px;
+    padding: 11px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress-container {
+    width: 100%;
+    height: 17px;
+    background: #ffe2ee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-bar {
+    width: 4%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        #ff82b2,
+        #ec5b96,
+        #d9437e
+    );
+    transition: width .4s ease;
+}
+
+
+/* =========================
+   QUESTION
+========================= */
+
+.question-card {
+    padding: 27px;
+    border-radius: 27px;
+    border: 3px dashed #f7a4c7;
+    background:
+        linear-gradient(
+            135deg,
+            #fffafd,
+            #fff1f7
+        );
+}
+
+.question-number {
+    display: inline-block;
+    background: #df528b;
+    color: white;
+    padding: 7px 17px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.question {
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 20px 0 22px;
+}
+
+
+/* =========================
+   ANSWERS
+========================= */
+
+.answers {
+    display: grid;
+    gap: 14px;
+}
+
+.answer-btn {
+    width: 100%;
+    background: white;
+    border: 3px solid #ffc0d8;
+    border-radius: 18px;
+    padding: 16px 19px;
+    font-size: 19px;
+    text-align: left;
+    cursor: pointer;
+    color: #503244;
+    transition: .2s;
+    font-family: inherit;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #fff0f6;
+    border-color: #ee78aa;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(211,75,131,.12);
+}
+
+.answer-letter {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    background: #ffe1ed;
+    color: #cb3d77;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.answer-btn.correct {
+    background: #def8e3;
+    border-color: #64c979;
+    color: #27673a;
+}
+
+.answer-btn.correct .answer-letter {
+    background: #69ce7e;
+    color: white;
+}
+
+.answer-btn.wrong {
+    background: #ffe2e8;
+    border-color: #ed6684;
+    color: #9f2943;
+    animation: shake .35s;
+}
+
+.answer-btn.wrong .answer-letter {
+    background: #ed6684;
+    color: white;
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback {
+    min-height: 72px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+.correct-message {
+    color: #2e984e;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.wrong-message {
+    color: #dd4d70;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.explanation {
+    color: #755665;
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+
+/* =========================
+   NEXT
+========================= */
+
+.next-btn {
+    display: none;
+    margin: 8px auto 0;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    background:
+        linear-gradient(
+            135deg,
+            #ef6ca2,
+            #d7407d
+        );
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.next-btn:hover {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+   FINISH SCREEN
+========================= */
+
+.finish-screen {
+    display: none;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.trophy {
+    font-size: 90px;
+    animation: floating 2s infinite;
+}
+
+.finish-screen h2 {
+    font-size: 43px;
+    color: #dc4a86;
+    margin: 8px;
+}
+
+.final-score {
+    display: inline-block;
+    padding: 15px 28px;
+    background: #fff0f6;
+    border: 3px solid #ffc1d9;
+    border-radius: 22px;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.final-message {
+    font-size: 22px;
+    font-weight: bold;
+    color: #765266;
+    margin: 15px;
+}
+
+.restart-btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    background: #dc4a86;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    font-size: 25px;
+    animation: fall linear forwards;
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes shake {
+
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+
+}
+
+@keyframes floating {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(600deg);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+    .container {
+        padding: 19px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    .status {
+        grid-template-columns: 1fr;
+    }
+
+    .question {
+        font-size: 21px;
+    }
+
+    .answer-btn {
+        font-size: 17px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="decoration d1">🌸</div>
+<div class="decoration d2">✨</div>
+<div class="decoration d3">💗</div>
+<div class="decoration d4">🎀</div>
+
+
+<div class="container">
+
+<!-- QUIZ -->
+
+<div id="quizArea">
+
+<header>
+
+<div class="grade-tag">
+GLOBAL SUCCESS 10
+</div>
+
+<h1>🌸 Vocabulary Challenge 🌸</h1>
+
+<div class="subtitle">
+UNIT 1: FAMILY LIFE
+</div>
+
+<div class="small-subtitle">
+25 Questions • Vocabulary Review
+</div>
+
+</header>
+
+
+<div class="status">
+
+<div class="status-box">
+⭐ Score:
+<span id="score">0</span>/25
+</div>
+
+<div class="status-box">
+📚 Question:
+<span id="currentQuestion">1</span>/25
+</div>
+
+<div class="status-box">
+🔥 Streak:
+<span id="streak">0</span>
+</div>
+
+</div>
+
+
+<div class="progress-container">
+
+<div
+class="progress-bar"
+id="progressBar">
+</div>
+
+</div>
+
+
+<div class="question-card">
+
+<div
+class="question-number"
+id="questionNumber">
+
+Question 1
+
+</div>
+
+
+<div
+class="question"
+id="questionText">
+</div>
+
+
+<div
+class="answers"
+id="answerButtons">
+</div>
+
+
+<div
+class="feedback"
+id="feedback">
+</div>
+
+
+<button
+class="next-btn"
+id="nextButton"
+onclick="nextQuestion()">
+
+Next Question ➜
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- FINISH -->
+
+<div
+class="finish-screen"
+id="finishScreen">
+
+<div class="trophy">
+🏆
+</div>
+
+<h2>Great Work!</h2>
+
+<p style="font-size:20px;">
+You completed
+<strong>Unit 1: Family Life</strong>!
+</p>
+
+<div class="final-score">
+
+⭐
+<span id="finalScore">0</span>/25
+
+</div>
+
+<div
+class="final-message"
+id="finalMessage">
+</div>
+
+<button
+class="restart-btn"
+onclick="restartGame()">
+
+🔄 Play Again
+
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ==================================================
+   QUESTIONS
+================================================== */
+
+const questions = [
+
+{
+    question:
+    "A person who earns money to support the family is called a ______.",
+
+    options: [
+        "breadwinner",
+        "homemaker",
+        "neighbour",
+        "customer"
+    ],
+
+    answer:
+    "breadwinner",
+
+    note:
+    "breadwinner = người trụ cột kiếm tiền nuôi gia đình"
+},
+
+
+{
+    question:
+    "What does “homemaker” mean?",
+
+    options: [
+        "người nội trợ",
+        "người hàng xóm",
+        "người quản lý",
+        "người bán hàng"
+    ],
+
+    answer:
+    "người nội trợ",
+
+    note:
+    "homemaker = người quản lý việc nhà và chăm sóc gia đình"
+},
+
+
+{
+    question:
+    "Cooking, cleaning and washing clothes are examples of ______.",
+
+    options: [
+        "housework",
+        "homework",
+        "exercise",
+        "employment"
+    ],
+
+    answer:
+    "housework",
+
+    note:
+    "housework = công việc nhà"
+},
+
+
+{
+    question:
+    "Food and other things that you buy at a supermarket are called ______.",
+
+    options: [
+        "groceries",
+        "rubbish",
+        "laundry",
+        "furniture"
+    ],
+
+    answer:
+    "groceries",
+
+    note:
+    "groceries = thực phẩm và hàng tạp hóa"
+},
+
+
+{
+    question:
+    "Carrying heavy boxes and furniture is called ______.",
+
+    options: [
+        "heavy lifting",
+        "washing-up",
+        "shopping",
+        "cleaning"
+    ],
+
+    answer:
+    "heavy lifting",
+
+    note:
+    "heavy lifting = công việc mang hoặc nâng vật nặng"
+},
+
+
+{
+    question:
+    "Which word means “quần áo cần giặt / việc giặt quần áo”?",
+
+    options: [
+        "laundry",
+        "rubbish",
+        "grocery",
+        "routine"
+    ],
+
+    answer:
+    "laundry",
+
+    note:
+    "laundry = quần áo, đồ giặt hoặc việc giặt quần áo"
+},
+
+
+{
+    question:
+    "After dinner, Minh helps his parents with the ______.",
+
+    options: [
+        "washing-up",
+        "heavy lifting",
+        "shopping",
+        "homework"
+    ],
+
+    answer:
+    "washing-up",
+
+    note:
+    "washing-up = việc rửa bát đĩa"
+},
+
+
+{
+    question:
+    "Which word means “rác”?",
+
+    options: [
+        "rubbish",
+        "laundry",
+        "value",
+        "benefit"
+    ],
+
+    answer:
+    "rubbish",
+
+    note:
+    "rubbish = rác, rác thải"
+},
+
+
+{
+    question:
+    "Something that you regularly do every day is called a ______.",
+
+    options: [
+        "routine",
+        "character",
+        "benefit",
+        "bond"
+    ],
+
+    answer:
+    "routine",
+
+    note:
+    "routine = hoạt động hoặc thói quen thường xuyên"
+},
+
+
+{
+    question:
+    "Doing your share of the housework is your ______ as a family member.",
+
+    options: [
+        "responsibility",
+        "gratitude",
+        "character",
+        "benefit"
+    ],
+
+    answer:
+    "responsibility",
+
+    note:
+    "responsibility = trách nhiệm"
+},
+
+
+{
+    question:
+    "A strong relationship between family members is called a family ______.",
+
+    options: [
+        "bond",
+        "routine",
+        "damage",
+        "manner"
+    ],
+
+    answer:
+    "bond",
+
+    note:
+    "bond = sự gắn bó, mối liên kết"
+},
+
+
+{
+    question:
+    "Children can show ______ to their parents by thanking them for their care.",
+
+    options: [
+        "gratitude",
+        "damage",
+        "rubbish",
+        "routine"
+    ],
+
+    answer:
+    "gratitude",
+
+    note:
+    "gratitude = lòng biết ơn"
+},
+
+
+{
+    question:
+    "What does “benefit” mean?",
+
+    options: [
+        "lợi ích",
+        "trách nhiệm",
+        "tính cách",
+        "thói quen"
+    ],
+
+    answer:
+    "lợi ích",
+
+    note:
+    "benefit = lợi ích, điều có ích"
+},
+
+
+{
+    question:
+    "Doing housework together can ______ the relationship between family members.",
+
+    options: [
+        "strengthen",
+        "damage",
+        "remove",
+        "avoid"
+    ],
+
+    answer:
+    "strengthen",
+
+    note:
+    "strengthen = làm mạnh hơn, củng cố"
+},
+
+
+{
+    question:
+    "A person who always tells the truth is ______.",
+
+    options: [
+        "truthful",
+        "careless",
+        "lazy",
+        "critical"
+    ],
+
+    answer:
+    "truthful",
+
+    note:
+    "truthful = trung thực, thật thà"
+},
+
+
+{
+    question:
+    "Love, honesty and respect are important family ______.",
+
+    options: [
+        "values",
+        "groceries",
+        "routines",
+        "damages"
+    ],
+
+    answer:
+    "values",
+
+    note:
+    "values = các giá trị, những điều được xem là quan trọng"
+},
+
+
+{
+    question:
+    "Parents should ______ their children when they have problems.",
+
+    options: [
+        "support",
+        "damage",
+        "throw",
+        "avoid"
+    ],
+
+    answer:
+    "support",
+
+    note:
+    "support = hỗ trợ, ủng hộ"
+},
+
+
+{
+    question:
+    "Honesty and kindness are good parts of a person's ______.",
+
+    options: [
+        "character",
+        "laundry",
+        "grocery",
+        "rubbish"
+    ],
+
+    answer:
+    "character",
+
+    note:
+    "character = tính cách, phẩm chất của một người"
+},
+
+
+{
+    question:
+    "My sister was sad, so I told her a funny story to ______ her up.",
+
+    options: [
+        "cheer",
+        "clean",
+        "wash",
+        "lift"
+    ],
+
+    answer:
+    "cheer",
+
+    note:
+    "cheer somebody up = làm ai đó vui lên"
+},
+
+
+{
+    question:
+    "Being dishonest can ______ relationships between family members.",
+
+    options: [
+        "damage",
+        "strengthen",
+        "support",
+        "clean"
+    ],
+
+    answer:
+    "damage",
+
+    note:
+    "damage = làm hỏng, gây tổn hại"
+},
+
+
+{
+    question:
+    "If a room is cleaned “spotlessly”, it is ______.",
+
+    options: [
+        "extremely clean",
+        "very noisy",
+        "very crowded",
+        "slightly dirty"
+    ],
+
+    answer:
+    "extremely clean",
+
+    note:
+    "spotlessly = sạch không tì vết"
+},
+
+
+{
+    question:
+    "Choose the best phrase: My father usually ______ after dinner.",
+
+    options: [
+        "does the washing-up",
+        "makes the washing-up",
+        "plays the washing-up",
+        "takes the washing-up"
+    ],
+
+    answer:
+    "does the washing-up",
+
+    note:
+    "do the washing-up = rửa bát đĩa"
+},
+
+
+{
+    question:
+    "Which phrase is correct?",
+
+    options: [
+        "do the laundry",
+        "make the laundry",
+        "play the laundry",
+        "take the laundry"
+    ],
+
+    answer:
+    "do the laundry",
+
+    note:
+    "do the laundry = giặt quần áo"
+},
+
+
+{
+    question:
+    "Every Saturday, Mum and I ______ at the supermarket.",
+
+    options: [
+        "shop for groceries",
+        "do groceries",
+        "make groceries",
+        "wash groceries"
+    ],
+
+    answer:
+    "shop for groceries",
+
+    note:
+    "shop for groceries = đi mua thực phẩm và đồ tạp hóa"
+},
+
+
+{
+    question:
+    "Which sentence best describes a family routine?",
+
+    options: [
+        "We have dinner together every evening.",
+        "My brother bought a new phone yesterday.",
+        "I saw a film last month.",
+        "My father travelled to Japan once."
+    ],
+
+    answer:
+    "We have dinner together every evening.",
+
+    note:
+    "A family routine is an activity that family members do regularly."
+}
+
+];
+
+
+/* ==================================================
+   GAME VARIABLES
+================================================== */
+
+let currentIndex = 0;
+let score = 0;
+let streak = 0;
+
+let questionAnswered = false;
+let wrongAttemptMade = false;
+
+
+/* ==================================================
+   SHUFFLE FUNCTION
+================================================== */
+
+function shuffleArray(array) {
+
+    const newArray = [...array];
+
+    for (
+        let i = newArray.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(
+                Math.random() * (i + 1)
+            );
+
+        [
+            newArray[i],
+            newArray[j]
+        ] =
+        [
+            newArray[j],
+            newArray[i]
+        ];
+
+    }
+
+    return newArray;
+
+}
+
+
+/* ==================================================
+   LOAD QUESTION
+================================================== */
+
+function loadQuestion() {
+
+    questionAnswered = false;
+    wrongAttemptMade = false;
+
+    const item =
+        questions[currentIndex];
+
+
+    document
+        .getElementById("currentQuestion")
+        .textContent =
+        currentIndex + 1;
+
+
+    document
+        .getElementById("questionNumber")
+        .textContent =
+        "Question " +
+        (currentIndex + 1);
+
+
+    document
+        .getElementById("questionText")
+        .textContent =
+        item.question;
+
+
+    document
+        .getElementById("feedback")
+        .innerHTML =
+        "";
+
+
+    document
+        .getElementById("nextButton")
+        .style.display =
+        "none";
+
+
+    /* PROGRESS */
+
+    const progress =
+        ((currentIndex + 1) /
+        questions.length) * 100;
+
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+        progress + "%";
+
+
+    /* SHUFFLE ANSWERS */
+
+    const shuffledOptions =
+        shuffleArray(item.options);
+
+
+    const container =
+        document.getElementById(
+            "answerButtons"
+        );
+
+
+    container.innerHTML = "";
+
+
+    shuffledOptions.forEach(
+        (option,index) => {
+
+        const button =
+            document.createElement(
+                "button"
+            );
+
+
+        button.className =
+            "answer-btn";
+
+
+        button.innerHTML =
+
+        '<span class="answer-letter">' +
+
+        String.fromCharCode(
+            65 + index
+        )
+
+        +
+
+        '</span>'
+
+        +
+
+        option;
+
+
+        button.onclick = function() {
+
+            checkAnswer(
+                option,
+                button
+            );
+
+        };
+
+
+        container.appendChild(
+            button
+        );
+
+    });
+
+}
+
+
+/* ==================================================
+   CHECK ANSWER
+================================================== */
+
+function checkAnswer(
+    selectedOption,
+    button
+) {
+
+    if (questionAnswered) {
+        return;
+    }
+
+
+    const item =
+        questions[currentIndex];
+
+
+    const feedback =
+        document.getElementById(
+            "feedback"
+        );
+
+
+    /* CORRECT ANSWER */
+
+    if (
+        selectedOption ===
+        item.answer
+    ) {
+
+        questionAnswered = true;
+
+
+        button.classList.add(
+            "correct"
+        );
+
+
+        /* SCORE ONLY IF FIRST TRY */
+
+        if (!wrongAttemptMade) {
+
+            score++;
+
+            streak++;
+
+        }
+
+        else {
+
+            streak = 0;
+
+        }
+
+
+        updateStatus();
+
+
+        feedback.innerHTML =
+
+        '<div class="correct-message">' +
+
+        '🎉 Correct! Great job!'
+
+        +
+
+        '</div>'
+
+        +
+
+        '<div class="explanation">'
+
+        +
+
+        item.note
+
+        +
+
+        '</div>';
+
+
+        playCorrectSound();
+
+        celebrate();
+
+
+        /* DISABLE BUTTONS */
+
+        document
+            .querySelectorAll(
+                ".answer-btn"
+            )
+            .forEach(btn => {
+
+                btn.disabled = true;
+                btn.style.cursor =
+                    "default";
+
+            });
+
+
+        document
+            .getElementById(
+                "nextButton"
+            )
+            .style.display =
+            "block";
+
+    }
+
+
+    /* WRONG ANSWER */
+
+    else {
+
+        wrongAttemptMade = true;
+
+        streak = 0;
+
+        updateStatus();
+
+
+        button.classList.add(
+            "wrong"
+        );
+
+
+        feedback.innerHTML =
+
+        '<div class="wrong-message">' +
+
+        '💗 Not quite! Try again!'
+
+        +
+
+        '</div>'
+
+        +
+
+        '<div class="explanation">' +
+
+        'Look carefully at the meaning and context.'
+
+        +
+
+        '</div>';
+
+
+        playWrongSound();
+
+
+        setTimeout(() => {
+
+            button.classList.remove(
+                "wrong"
+            );
+
+        }, 650);
+
+    }
+
+}
+
+
+/* ==================================================
+   UPDATE STATUS
+================================================== */
+
+function updateStatus() {
+
+    document
+        .getElementById("score")
+        .textContent =
+        score;
+
+
+    document
+        .getElementById("streak")
+        .textContent =
+        streak;
+
+}
+
+
+/* ==================================================
+   NEXT QUESTION
+================================================== */
+
+function nextQuestion() {
+
+    currentIndex++;
+
+
+    if (
+        currentIndex <
+        questions.length
+    ) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        finishGame();
+
+    }
+
+}
+
+
+/* ==================================================
+   FINISH GAME
+================================================== */
+
+function finishGame() {
+
+    document
+        .getElementById("quizArea")
+        .style.display =
+        "none";
+
+
+    document
+        .getElementById(
+            "finishScreen"
+        )
+        .style.display =
+        "block";
+
+
+    document
+        .getElementById(
+            "finalScore"
+        )
+        .textContent =
+        score;
+
+
+    const message =
+        document.getElementById(
+            "finalMessage"
+        );
+
+
+    if (score === 25) {
+
+        message.innerHTML =
+
+        "🌟 PERFECT! You are a Family Life Vocabulary Master! 🌟";
+
+    }
+
+    else if (score >= 22) {
+
+        message.innerHTML =
+
+        "🏆 Excellent! Your vocabulary is very strong!";
+
+    }
+
+    else if (score >= 18) {
+
+        message.innerHTML =
+
+        "🎉 Great job! Review a few words and try for 25!";
+
+    }
+
+    else if (score >= 13) {
+
+        message.innerHTML =
+
+        "💗 Good effort! Keep practising Unit 1.";
+
+    }
+
+    else {
+
+        message.innerHTML =
+
+        "🌷 Keep going! Play again and beat your score!";
+
+    }
+
+
+    /* FINAL CELEBRATION */
+
+    for (
+        let i = 0;
+        i < 6;
+        i++
+    ) {
+
+        setTimeout(
+            celebrate,
+            i * 350
+        );
+
+    }
+
+}
+
+
+/* ==================================================
+   RESTART GAME
+================================================== */
+
+function restartGame() {
+
+    currentIndex = 0;
+    score = 0;
+    streak = 0;
+
+    updateStatus();
+
+
+    document
+        .getElementById(
+            "quizArea"
+        )
+        .style.display =
+        "block";
+
+
+    document
+        .getElementById(
+            "finishScreen"
+        )
+        .style.display =
+        "none";
+
+
+    loadQuestion();
+
+}
+
+
+/* ==================================================
+   CONFETTI
+================================================== */
+
+function celebrate() {
+
+    const icons = [
+
+        "🌸",
+        "⭐",
+        "✨",
+        "💗",
+        "🎀",
+        "🌷"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 9;
+        i++
+    ) {
+
+        const confetti =
+            document.createElement(
+                "div"
+            );
+
+
+        confetti.className =
+            "confetti";
+
+
+        confetti.textContent =
+
+            icons[
+                Math.floor(
+                    Math.random() *
+                    icons.length
+                )
+            ];
+
+
+        confetti.style.left =
+
+            Math.random() *
+            100 +
+
+            "vw";
+
+
+        confetti.style.animationDuration =
+
+            (
+                1.3 +
+                Math.random()
+            )
+
+            +
+
+            "s";
+
+
+        document.body.appendChild(
+            confetti
+        );
+
+
+        setTimeout(() => {
+
+            confetti.remove();
+
+        }, 2500);
+
+    }
+
+}
+
+
+/* ==================================================
+   CORRECT SOUND
+================================================== */
+
+function playCorrectSound() {
+
+    try {
+
+        const ctx =
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+
+        const oscillator =
+            ctx.createOscillator();
+
+
+        const gain =
+            ctx.createGain();
+
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            ctx.destination
+        );
+
+
+        oscillator.type =
+            "sine";
+
+
+        oscillator.frequency
+            .setValueAtTime(
+                600,
+                ctx.currentTime
+            );
+
+
+        oscillator.frequency
+            .setValueAtTime(
+                850,
+                ctx.currentTime +
+                .12
+            );
+
+
+        gain.gain
+            .setValueAtTime(
+                .12,
+                ctx.currentTime
+            );
+
+
+        oscillator.start();
+
+
+        oscillator.stop(
+            ctx.currentTime +
+            .28
+        );
+
+    }
+
+    catch (e) {}
+
+}
+
+
+/* ==================================================
+   WRONG SOUND
+================================================== */
+
+function playWrongSound() {
+
+    try {
+
+        const ctx =
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+
+        const oscillator =
+            ctx.createOscillator();
+
+
+        const gain =
+            ctx.createGain();
+
+
+        oscillator.connect(gain);
+
+        gain.connect(
+            ctx.destination
+        );
+
+
+        oscillator.frequency.value =
+            220;
+
+
+        gain.gain.value =
+            .08;
+
+
+        oscillator.start();
+
+
+        oscillator.stop(
+            ctx.currentTime +
+            .17
+        );
+
+    }
+
+    catch (e) {}
+
+}
+
+
+/* ==================================================
+   START GAME
+================================================== */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
